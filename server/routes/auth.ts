@@ -38,7 +38,7 @@ auth.post('/forgot', async (req, res) => {
     const token = crypto.randomBytes(32).toString('hex');
     await db.run('DELETE FROM reset_tokens WHERE user_id=? OR expires_at<?', [user.id, Date.now()]);
     await db.run('INSERT INTO reset_tokens VALUES (?,?,?)', [sha(token), user.id, Date.now() + 3600_000]);
-    await queueEmail(address, 'ERMS: reset your password', 'Use this link within one hour to set a new password. If you did not ask for it, ignore this message.', `/reset?token=${token}`);
+    await queueEmail(address, 'EPES & ERMS: reset your password', 'Use this link within one hour to set a new password. If you did not ask for it, ignore this message.', `/reset?token=${token}`);
   } else if (user) {
     await notifyRoles(['admin'], `${user.username} asked for a password reset`, `/people/${user.id}`, `reset-${user.id}-${new Date().toDateString()}`);
   }

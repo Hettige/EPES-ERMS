@@ -20,7 +20,7 @@ import { ROLES } from '../../shared/constants.ts';
 import type { User } from '../../shared/constants.ts';
 
 export const Brand = () => (
-  <span className="brand"><img src="/icon.svg" alt="" width="42" height="42" /><span><b>ERMS</b><small>Electronic Records</small></span></span>
+  <span className="brand"><img src="/icon.svg" alt="" width="42" height="42" /><span><b>EPES & ERMS</b><small>Performance and Records</small></span></span>
 );
 export const SkipLink = () => <a className="skip" href="#main">Skip to main content</a>;
 

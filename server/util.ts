@@ -57,7 +57,7 @@ export async function notify(userId: number, message: string, link: string, conn
   const added = await conn.run('INSERT IGNORE INTO notifications (user_id,text,link,dedupe) VALUES (?,?,?,?)', [userId, note, link, dedupe]);
   if (!added.affectedRows || !config.smtp.host) return;
   const user = await conn.one(`SELECT email FROM users WHERE id=? AND active=1 AND email<>'' AND email_notifications=1`, [userId]);
-  if (user) await queueEmail(user.email, `ERMS: ${note}`, note, link, conn);
+  if (user) await queueEmail(user.email, `EPES & ERMS: ${note}`, note, link, conn);
 }
 export async function notifyRoles(roles: string[], message: string, link: string, dedupe: string | null = null) {
   for (const u of await db.all('SELECT id FROM users WHERE active=1 AND role IN (?)', [roles])) await notify(u.id, message, link, db, dedupe);

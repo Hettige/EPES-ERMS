@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Electronic records management system",
+  "description": "Employee Performance Evaluation and Electronic Records Management System",
   "engines": {
     "node": ">=24"
   },

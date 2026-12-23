@@ -21,7 +21,7 @@ const background = (job: () => Promise<unknown>, everyMs: number) => {
 background(sendReminders, 60 * 60_000);
 background(processOutbox, 15_000);
 createApp().listen(config.port, config.host, () => {
-  console.log(`ERMS is running at ${config.appUrl}`);
+  console.log(`EPES & ERMS is running at ${config.appUrl}`);
   if (config.demoData && !/\/\/(localhost|127\.0\.0\.1)([:/]|$)/.test(config.appUrl))
     console.warn('WARNING: DEMO_DATA is on. Demo accounts share a published password. Do not use this setup for real data.');
 });

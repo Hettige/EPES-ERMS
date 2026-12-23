@@ -3,14 +3,14 @@ import writeExcelFile from 'write-excel-file/node';
 import type { Report, Section } from './build.ts';
 
 const DEEP = '#0f1b2d', BRAND = '#1e3a5f', ACCENT = '#1d4ed8', INK = '#111827', MUTED = '#5b6472', LINE = '#e2e6ec', TINT = '#f1f4f8';
-const ORG = 'Electronic Records Management System';
+const ORG = 'Employee Performance Evaluation and Electronic Records Management System';
 
 /** The built-in PDF fonts cover Latin text only. */
 const latin = (v: unknown) => String(v).replace(/\u2192/g, '->').replace(/[^\x20-\x7e\xa0-\xff\u2013\u2014\u2018\u2019\u201c\u201d\u2022\u2026\n]/g, '?');
 
 export function toPdf(report: Report): Promise<Buffer> {
   const doc = new PDFDocument({ size: 'A4', layout: 'landscape', margin: 36, bufferPages: true,
-    info: { Title: `${report.title} - ERMS`, Author: latin(report.generatedBy) } });
+    info: { Title: `${report.title} - EPES & ERMS`, Author: latin(report.generatedBy) } });
   const chunks: Buffer[] = [];
   doc.on('data', (c) => chunks.push(c));
   const done = new Promise<Buffer>((resolve) => doc.on('end', () => resolve(Buffer.concat(chunks))));
@@ -20,7 +20,7 @@ export function toPdf(report: Report): Promise<Buffer> {
   doc.rect(0, 0, doc.page.width, 78).fill(DEEP);
   doc.rect(0, 78, doc.page.width, 4).fill(ACCENT);
   doc.roundedRect(left, 16, 46, 46, 2).lineWidth(1.5).stroke(ACCENT);
-  doc.fill('#fff').font('Helvetica-Bold').fontSize(13).text('ERMS', left, 32, { width: 46, align: 'center' });
+  doc.fill('#fff').font('Helvetica-Bold').fontSize(11).text('EPES\nERMS', left, 25, { width: 46, align: 'center' });
   doc.fill('#fff').font('Helvetica-Bold').fontSize(19).text(report.title, left + 62, 20);
   doc.font('Helvetica').fontSize(10).text(`${ORG}  |  Confidential when exported`, left + 62, 46);
   doc.y = 96;
@@ -76,7 +76,7 @@ export function toPdf(report: Report): Promise<Buffer> {
     // Writing below the bottom margin would otherwise start a new page.
     doc.page.margins.bottom = 0;
     doc.fill(MUTED).font('Helvetica').fontSize(8)
-      .text('ERMS - internal document', left, doc.page.height - 30, { lineBreak: false })
+      .text('EPES & ERMS - internal document', left, doc.page.height - 30, { lineBreak: false })
       .text(`Page ${i + 1} of ${pages}`, left, doc.page.height - 30, { width, align: 'right', lineBreak: false });
   }
   doc.end();

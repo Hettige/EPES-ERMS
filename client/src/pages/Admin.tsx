@@ -151,7 +151,7 @@ function Inbox() {
       </section>
       <section className="card pad wide">
         <h2>Email delivery</h2>
-        <p>{data.emailOn ? 'Email is switched on.' : 'Email is off (no SMTP server configured). Notices appear inside ERMS only. See “Email setup” in the README.'}</p>
+        <p>{data.emailOn ? 'Email is switched on.' : 'Email is off (no SMTP server configured). Notices appear inside the system only. See “Email setup” in the README.'}</p>
         {data.outbox.length > 0 && <ul className="plain">{data.outbox.map((m: any) => (
           <li key={m.id}><span>{m.subject}</span><span className="muted">{m.toEmail} · {formatTime(m.at)} · {m.status}{m.error ? ` · ${m.error}` : ''}</span></li>
         ))}</ul>}

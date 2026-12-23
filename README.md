@@ -1,7 +1,11 @@
-# ERMS — Electronic Records Management System
+# EPES & ERMS — Employee Performance Evaluation and Electronic Records Management System
 
-A web system that keeps an organisation's employee files, documents, daily work and yearly performance reviews in one
-place: who may see each record, how long it must be kept, what changed and who changed it.
+One web system in two connected parts:
+
+- **Employee Performance Evaluation System (EPES):** assign tasks, evaluate them out of 100, and run yearly performance
+  appraisals with self-assessment, manager scoring and confirmation.
+- **Electronic Records Management System (ERMS):** keep employee files and documents: who may see each record, how long
+  it must be kept, what changed and who changed it.
 
 **Stack:** React · TypeScript · Express · Node.js · MySQL
 
@@ -13,11 +17,11 @@ Metropolitan University, UK. It is a student project; every person, document and
 ## Features
 
 - **Dashboard:** what needs your attention, next deadlines, tasks by status, records by category and appraisal grades
+- **Tasks:** a board with drag and drop, progress and notes, review and marks out of 100
+- **Appraisals:** yearly cycles, twenty criteria, self-assessment, manager evaluation, confirmation and acknowledgement
 - **Electronic records:** categories with retention periods, four levels of confidentiality, versions, SHA-256
   integrity checks, legal holds and controlled disposal
 - **Employee files:** photo, employment details, education and work experience; activate and deactivate accounts
-- **Tasks:** a board with drag and drop, progress and notes, review and marks out of 100
-- **Appraisals:** yearly cycles, twenty criteria, self-assessment, manager evaluation, confirmation and acknowledgement
 - **Calendar:** events, task deadlines, appraisal cycle dates and retention dates
 - **Reports:** employee, task, appraisal, records and audit reports as PDF, Excel or CSV
 - **Notifications and email:** in the app, and by email when SMTP is set
@@ -49,7 +53,7 @@ Metropolitan University, UK. It is a student project; every person, document and
 2. Install MySQL 8 — the easiest way is [WampServer](https://www.wampserver.com/en/). Start it and wait until it is running.
 3. Download this project (green **Code** button → **Download ZIP**) and extract it.
 4. Double-click `start.bat`. The first run installs the packages, so it needs an internet connection.
-5. ERMS opens at http://localhost:4002. Press **Sign in** and use a demo account below.
+5. The system opens at http://localhost:4002. Press **Sign in** and use a demo account below.
 
 The database `erms` is created automatically with sample data. The default settings expect MySQL user `root` with no
 password on port 3306; if yours differ, edit `.env` (created on first run) and start again.

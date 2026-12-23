@@ -64,7 +64,7 @@ export const Avatar = ({ person, size }: { person: { id: number; firstName: stri
 /** Page heading: sets the document title and receives focus after navigation. */
 export function PageHead({ title, sub, children }: { title: string; sub?: ReactNode; children?: ReactNode }) {
   const ref = useRef<HTMLHeadingElement>(null);
-  useEffect(() => { document.title = `${title} · ERMS`; }, [title]);
+  useEffect(() => { document.title = `${title} · EPES & ERMS`; }, [title]);
   useEffect(() => { if (window.history.state?.idx > 0) ref.current?.focus(); }, []);
   return (
     <header className="page-head">

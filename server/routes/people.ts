@@ -81,8 +81,8 @@ people.post('/', async (req, res) => {
   }
   await audit(req.user.id, 'person-create', 'user', newId, `${row.first_name} ${row.last_name} (${role})`);
   if (row.email && config.smtp.host)
-    await queueEmail(row.email, 'ERMS: your account', `An account was created for you. Username: ${username}. Your manager or administrator will give you the temporary password.`, '/signin');
-  await notify(newId, 'Welcome to ERMS. Please check that your profile is complete.', `/people/${newId}`);
+    await queueEmail(row.email, 'EPES & ERMS: your account', `An account was created for you. Username: ${username}. Your manager or administrator will give you the temporary password.`, '/signin');
+  await notify(newId, 'Welcome. Please check that your profile is complete.', `/people/${newId}`);
   res.status(201).json({ id: newId, username, password });
 });
 

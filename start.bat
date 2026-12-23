@@ -1,5 +1,5 @@
 @echo off
-title ERMS
+title EPES and ERMS
 cd /d "%~dp0"
 
 where node >nul 2>nul || (
@@ -18,7 +18,7 @@ call npm run build || goto :fail
 
 echo.
 echo Make sure MySQL ^(for example WAMP^) is running.
-echo ERMS opens at http://localhost:4002 - close this window to stop it.
+echo The system opens at http://localhost:4002 - close this window to stop it.
 echo.
 start "" /min cmd /c "timeout /t 5 /nobreak >nul & start http://localhost:4002"
 call npm start

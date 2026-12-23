@@ -42,7 +42,7 @@ export function PublicSite({ onLogin }: { onLogin: (u: User) => void }) {
         </Routes>
       </main>
       <footer className="footer">
-        <b>ERMS · Electronic Records Management System</b>
+        <b>Employee Performance Evaluation and Electronic Records Management System</b>
         <p>Designed and built by <strong>Mithun Hettige</strong> as the individual final-year project of my degree.</p>
         <p>CIS6002 Software Engineering Dissertation Project · Cardiff Metropolitan University, UK</p>
       </footer>
@@ -51,10 +51,10 @@ export function PublicSite({ onLogin }: { onLogin: (u: User) => void }) {
 }
 
 const SERVICES: [string, string, IconName][] = [
+  ['Performance appraisal', 'Self-assessment, manager review, confirmation and sign-off across twenty criteria.', 'star'],
   ['Electronic records', 'Classify, version and protect every document, with retention dates and legal holds.', 'records'],
   ['Employee files', 'A rich profile for each person: photo, job details, qualifications and experience.', 'people'],
   ['Task boards', 'Assign work, follow progress on a board and score the result.', 'board'],
-  ['Performance appraisal', 'Self-assessment, manager review, confirmation and sign-off across twenty criteria.', 'star'],
   ['Reports and audit', 'One click to PDF, Excel or CSV, with a full trail of who did what.', 'chart'],
   ['Calendar and alerts', 'Deadlines, events and retention dates, with notifications and email.', 'bell'],
 ];
@@ -64,9 +64,9 @@ function Home() {
     <>
       <div className="hero">
         <div>
-          <span className="pill">Records · Tasks · Appraisals</span>
-          <h1>Your people and their records, <em>beautifully organised</em></h1>
-          <p>ERMS brings employee files, documents, daily work and yearly reviews into one secure workspace.</p>
+          <span className="pill">Performance · Records · Tasks</span>
+          <h1>Employee performance and records, <em>in one system</em></h1>
+          <p>Evaluate tasks and yearly performance, and keep every employee file and document, in one secure workspace.</p>
           <p className="row-actions">
             <Link className="button primary big" to="/signin">Open your workspace <Icon name="arrow" /></Link>
             <Link className="button big" to="/join">Ask for an account</Link>
