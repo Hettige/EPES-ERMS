@@ -105,7 +105,7 @@ marked public or internal. Only the records office can file restricted records.
 | POL | Policies and procedures | 5 years |
 | COR | Correspondence | 2 years |
 
-The periods are sample values and can be changed under *Administration*. When a period ends, the records office is
+I chose these periods for the project; they can be changed under *Administration*. When a period ends, the records office is
 notified. Only an administrator can dispose of a record, with a reason, and not while it is under a **legal hold**.
 Disposal destroys the files and keeps the description and the audit trail.
 
